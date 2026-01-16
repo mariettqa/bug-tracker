@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { BugStorageService } from './bug-storage.service';
+import { BugItem, BugStorageService } from './bug-storage.service';
 
 describe('BugStorageService', () => {
   let service: BugStorageService;
@@ -11,7 +11,7 @@ describe('BugStorageService', () => {
   });
 
   it('should save and load items', () => {
-    const items = [
+    const items: BugItem[] = [
       {
         id: '1',
         title: 'Test',

@@ -1,0 +1,26 @@
+<main class="page">
+  <section class="hero">
+    <app-bug-hero [title]="appTitle" [stats]="stats"></app-bug-hero>
+    <app-bug-form
+      [form]="form"
+      [editing]="editingId !== null"
+      (submitBug)="submitBug()"
+      (cancel)="cancelEdit()"
+    ></app-bug-form>
+  </section>
+
+  <section class="workspace">
+    <app-bug-filters
+      [filters]="filters"
+      [count]="filteredBugs.length"
+      (reset)="clearFilters()"
+    ></app-bug-filters>
+
+    <app-bug-list
+      [bugs]="filteredBugs"
+      (editBug)="startEdit($event)"
+      (removeBug)="removeBug($event)"
+      (statusChange)="updateStatus($event.bug, $event.status)"
+    ></app-bug-list>
+  </section>
+</main>

@@ -1,0 +1,48 @@
+<div class="cards">
+  <article class="card" *ngFor="let bug of bugs">
+    <div class="card__header">
+      <div>
+        <h3>{{ bug.title }}</h3>
+        <p>{{ bug.description || 'Описание отсутствует.' }}</p>
+      </div>
+      <div class="card__meta">
+        <span class="pill pill--priority">{{ bug.priority }}</span>
+        <span class="pill pill--status">{{ bug.status.replace('_', ' ') }}</span>
+      </div>
+    </div>
+    <div class="card__details">
+      <div>
+        <span class="label">Исполнитель</span>
+        <span>{{ bug.assignee || 'Не назначен' }}</span>
+      </div>
+      <div>
+        <span class="label">Обновлено</span>
+        <span>{{ bug.updatedAt | date: 'mediumDate' }}</span>
+      </div>
+      <div>
+        <span class="label">Теги</span>
+        <div class="tag-row">
+          <span class="tag" *ngFor="let tag of bug.tags">{{ tag }}</span>
+          <span class="tag tag--empty" *ngIf="bug.tags.length === 0">нет</span>
+        </div>
+      </div>
+    </div>
+    <div class="card__actions">
+      <div class="status-buttons">
+        <button type="button" (click)="statusChange.emit({ bug, status: 'new' })">Новый</button>
+        <button type="button" (click)="statusChange.emit({ bug, status: 'triage' })">Триаж</button>
+        <button type="button" (click)="statusChange.emit({ bug, status: 'in_progress' })">В работе</button>
+        <button type="button" (click)="statusChange.emit({ bug, status: 'blocked' })">Блок</button>
+        <button type="button" (click)="statusChange.emit({ bug, status: 'done' })">Готово</button>
+      </div>
+      <div class="action-buttons">
+        <button class="btn btn--ghost" type="button" (click)="editBug.emit(bug)">Правка</button>
+        <button class="btn btn--danger" type="button" (click)="removeBug.emit(bug.id)">Удалить</button>
+      </div>
+    </div>
+  </article>
+  <div class="empty-state" *ngIf="bugs.length === 0">
+    <h3>Ничего не найдено</h3>
+    <p>Добавьте баг или измените фильтры.</p>
+  </div>
+</div>

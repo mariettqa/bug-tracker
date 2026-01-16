@@ -1,0 +1,59 @@
+<div class="hero__panel">
+  <div class="panel__header">
+    <h2>{{ editing ? 'Редактирование' : 'Новый баг' }}</h2>
+    <span class="panel__badge"></span>
+  </div>
+  <form class="panel__form" (ngSubmit)="onSubmit()">
+    <label>
+      Заголовок
+      <input type="text" name="title" [(ngModel)]="form.title" placeholder="Не работает кнопка регистрации" />
+    </label>
+    <label>
+      Описание
+      <textarea
+        name="description"
+        rows="3"
+        [(ngModel)]="form.description"
+        placeholder="Как повторить. Что именно не работает."
+      ></textarea>
+    </label>
+    <div class="panel__grid">
+      <label>
+        Статус
+        <select name="status" [(ngModel)]="form.status">
+          <option value="new">Новый</option>
+          <option value="in_progress">В работе</option>
+          <option value="blocked">Заблокирован</option>
+          <option value="done">Готово</option>
+        </select>
+      </label>
+      <label>
+        Приоритет
+        <select name="priority" [(ngModel)]="form.priority">
+          <option value="low">Низкий</option>
+          <option value="medium">Средний</option>
+          <option value="high">Высокий</option>
+          <option value="critical">Критический</option>
+        </select>
+      </label>
+    </div>
+    <div class="panel__grid">
+      <label>
+        Исполнитель
+        <input type="text" name="assignee" [(ngModel)]="form.assignee" placeholder="Имя" />
+      </label>
+      <label>
+        Теги
+        <input type="text" name="tags" [(ngModel)]="form.tags" placeholder="frontend, api" />
+      </label>
+    </div>
+    <div class="panel__actions">
+      <button class="btn btn--primary" type="submit">
+        {{ editing ? 'Сохранить' : 'Добавить' }}
+      </button>
+      <button class="btn btn--ghost" type="button" (click)="cancel.emit()" [disabled]="!editing">
+        Отмена
+      </button>
+    </div>
+  </form>
+</div>

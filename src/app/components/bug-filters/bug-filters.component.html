@@ -1,0 +1,34 @@
+<div class="workspace__header">
+  <div>
+    <h2>Очередь задач</h2>
+    <p>Найдено: {{ count }}.</p>
+  </div>
+  <div class="workspace__filters">
+    <input
+      type="search"
+      name="query"
+      [(ngModel)]="filters.query"
+      placeholder="Поиск по заголовку, исполнителю, тегам..."
+    />
+    <select name="filterStatus" [(ngModel)]="filters.status">
+      <option value="all">Все статусы</option>
+      <option value="new">Новый</option>
+      <option value="in_progress">В работе</option>
+      <option value="blocked">Заблокирован</option>
+      <option value="done">Готово</option>
+    </select>
+    <select name="filterPriority" [(ngModel)]="filters.priority">
+      <option value="all">Все приоритеты</option>
+      <option value="low">Низкий</option>
+      <option value="medium">Средний</option>
+      <option value="high">Высокий</option>
+      <option value="critical">Критический</option>
+    </select>
+    <select name="sortBy" [(ngModel)]="filters.sortBy">
+      <option value="updated_desc">Сначала новые</option>
+      <option value="updated_asc">Сначала старые</option>
+      <option value="priority_desc">Сначала важные</option>
+    </select>
+    <button class="btn btn--ghost" type="button" (click)="reset.emit()">Сброс</button>
+  </div>
+</div>
